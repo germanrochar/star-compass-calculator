@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@theme inline {
+    --color-sky: var(--sky);
+    --color-panel: var(--panel);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-accent: var(--accent);
+}
+
+:root {
+    --sky: #050814;
+    --panel: #0b1224;
+    --line: #1f2b4a;
+    --ink: #e8edff;
+    --muted: #8d9abd;
+    --accent: #9cc0ff;
+    color-scheme: dark;
+}
+
+/* Red-only palette preserves dark adaptation at the eyepiece. */
+:root[data-night] {
+    --sky: #080000;
+    --panel: #130202;
+    --line: #3d0b0b;
+    --ink: #ff5a4f;
+    --muted: #b3352d;
+    --accent: #ff3b30;
+}
+
+input[type='search']::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(1.4);
+}
