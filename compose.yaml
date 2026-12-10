@@ -1,0 +1,24 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    environment:
+      APP_NAME: Star Compass
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: ${APP_KEY:-}
+      LOG_CHANNEL: stderr
+      SESSION_DRIVER: cookie
+      CACHE_STORE: file
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: web
+    depends_on:
+      - app
+    ports:
+      - "${STAR_COMPASS_PORT:-8088}:80"
+    restart: unless-stopped
