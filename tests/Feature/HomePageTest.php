@@ -18,7 +18,7 @@ class HomePageTest extends TestCase
     {
         $manifest = File::json(public_path('catalog/manifest.json'));
 
-        $this->get('/')
+        $this->get('/compass')
             ->assertOk()
             ->assertSee('data-catalog-url="'.asset('catalog/'.$manifest['stars']).'"', false)
             ->assertSee('Use my location');
@@ -28,7 +28,7 @@ class HomePageTest extends TestCase
     {
         $this->app->usePublicPath(sys_get_temp_dir().'/missing-public-'.uniqid());
 
-        $this->get('/')
+        $this->get('/compass')
             ->assertOk()
             ->assertSee('data-catalog-url=""', false);
     }
